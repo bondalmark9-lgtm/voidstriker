@@ -67,7 +67,6 @@
         <button class="btn btn-primary" ng-click="vm.startRun()">▶ PLAY</button>
         <button class="btn btn-icon" ng-click="vm.goTo('player')"><img ng-src="{{vm.players[vm.selectedPlayer].img}}" class="btn-thumb"> PILOT — {{vm.players[vm.selectedPlayer].name}}</button>
         <button class="btn btn-icon" ng-click="vm.goTo('map')"><img ng-src="{{vm.maps[vm.selectedMap].img}}" class="btn-thumb map-thumb"> SECTOR — {{vm.maps[vm.selectedMap].name}}</button>
-        <button class="btn" ng-click="vm.openLeaderboard()">🏆 LEADERBOARD</button>
         <button class="btn" ng-click="vm.goTo('settings')">SETTINGS</button>
       </nav>
       <div class="menu-footer">Best score: {{vm.bestScore}}</div>
@@ -103,23 +102,6 @@
           <div class="art-frame"><img class="card-art" ng-src="{{m.img}}" alt="{{m.name}}"></div>
           <div class="card-name">{{m.name}}</div>
           <div class="card-desc">{{m.desc}}</div>
-        </div>
-      </div>
-      <button class="btn btn-back" ng-click="vm.goTo('menu')">◀ BACK</button>
-    </div>
-  </script>
-
-  <script type="text/ng-template" id="tpl-leaderboard">
-    <div class="panel wide">
-      <h2 class="panel-title">LEADERBOARD</h2>
-      <div ng-if="vm.leaderboardBusy" class="result-line dim">Loading pilot records…</div>
-      <div ng-if="vm.leaderboardError" class="auth-error">{{vm.leaderboardError}}</div>
-      <div class="leaderboard-list" ng-if="!vm.leaderboardBusy && !vm.leaderboardError">
-        <div class="leaderboard-empty result-line dim" ng-if="vm.leaderboard.length === 0">No pilot accounts found yet.</div>
-        <div class="leaderboard-row" ng-repeat="row in vm.leaderboard" ng-class="{me: vm.currentUser && row.username === vm.currentUser.username, top: $index === 0}">
-          <span class="lb-rank">{{$index + 1}}</span>
-          <span class="lb-name">{{row.username}}</span>
-          <span class="lb-score">{{row.bestScore}}</span>
         </div>
       </div>
       <button class="btn btn-back" ng-click="vm.goTo('menu')">◀ BACK</button>
@@ -182,7 +164,6 @@
       <div class="result-line dim" ng-if="!vm.newBest">Best score {{vm.bestScore}}</div>
       <nav class="menu-list">
         <button class="btn btn-primary" ng-click="vm.restartRun()">↻ FLY AGAIN</button>
-        <button class="btn" ng-click="vm.openLeaderboard()">🏆 LEADERBOARD</button>
         <button class="btn" ng-click="vm.quitToMenu()">MAIN MENU</button>
       </nav>
     </div>

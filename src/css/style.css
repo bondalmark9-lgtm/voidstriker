@@ -313,21 +313,6 @@ html,body{
 }
 .segmented button.active{ border-color:var(--cyan); color:var(--cyan); background:rgba(0,229,255,.08); }
 
-/* ---------- Leaderboard ---------- */
-.leaderboard-list{ display:flex; flex-direction:column; gap:8px; text-align:left; margin-bottom:14px; max-height:56vh; overflow-y:auto; }
-.leaderboard-row{
-  display:flex; align-items:center; gap:12px; padding:10px 14px;
-  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); border-radius:10px;
-}
-.leaderboard-row.top{ border-color:rgba(255,210,63,.5); background:rgba(255,210,63,.08); box-shadow:0 0 16px rgba(255,210,63,.15); }
-.leaderboard-row.me{ border-color:var(--cyan); background:rgba(0,229,255,.1); }
-.lb-rank{ font-family:var(--font-display); font-size:13px; color:var(--ink-dim); width:24px; flex-shrink:0; }
-.leaderboard-row.top .lb-rank{ color:var(--yellow); }
-.lb-name{ flex:1; font-family:var(--font-display); font-size:13px; letter-spacing:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.lb-score{ font-family:var(--font-display); font-size:14px; font-weight:700; color:var(--cyan); }
-.leaderboard-row.top .lb-score{ color:var(--yellow); }
-.leaderboard-empty{ padding:20px 0; }
-
 /* ---------- Result screens ---------- */
 .result-line{ font-family:var(--font-display); font-size:15px; margin-bottom:6px; }
 .result-line.dim{ color:var(--ink-dim); font-size:12px; margin-bottom:18px; }

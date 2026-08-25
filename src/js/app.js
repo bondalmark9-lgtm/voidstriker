@@ -61,9 +61,6 @@
       vm.waveBanner = '';
       vm.showWaveBanner = false;
       vm.newBest = false;
-      vm.leaderboard = [];
-      vm.leaderboardBusy = false;
-      vm.leaderboardError = '';
       vm.pilotName = '';
       vm.nameError = '';
       vm.nameSaved = false;
@@ -133,33 +130,6 @@
           });
         });
       };
-
-      vm.openLeaderboard = function () {
-        vm.screen = 'leaderboard';
-        vm.leaderboardBusy = true;
-        vm.leaderboardError = '';
-        GameDb.getLeaderboard().then(function (rows) {
-          $scope.$applyAsync(function () {
-            vm.leaderboard = dedupeLeaderboard(rows);
-            vm.leaderboardBusy = false;
-          });
-        }).catch(function (error) {
-          $scope.$applyAsync(function () {
-            vm.leaderboardBusy = false;
-            vm.leaderboardError = error.message || 'Could not load leaderboard.';
-          });
-        });
-      };
-
-      function dedupeLeaderboard(rows) {
-        const best = {};
-        (rows || []).forEach(function (row) {
-          const key = row.userId || row.username;
-          if (!best[key] || row.bestScore > best[key].bestScore) best[key] = row;
-        });
-        return Object.keys(best).map(function (k) { return best[k]; })
-          .sort(function (a, b) { return b.bestScore - a.bestScore; });
-      }
 
       function applyUserProgress(user) {
         if (!user || !user.progress) {
