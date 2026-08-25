@@ -1,4 +1,9 @@
-﻿(function () {
+import { inject } from '@vercel/analytics';
+
+// Initialize Vercel Analytics
+inject();
+
+(function () {
   'use strict';
 
   angular.module('animeShooter', [])
